@@ -17,7 +17,8 @@ Before the coding agent begins execution, the Watch Dog must:
 1.  **Read the Prompt**: Internalize the core requirements and constraints.
 2.  **Check for `watchdog.md`**: Search the project root for a `watchdog.md` or `.watchdog.md` file. This file contains project-specific mandates (e.g., "Use `AsNoTracking` for readonly queries in .NET").
 3.  **Analyze Rule Structure**: If found, parse the file for sections like **Hard Mandates**, **Prohibited Patterns**, and **Architectural Constraints**. Use these to build a high-priority "Forbidden Zones" map.
-4.  **Identify High-Risk Zones**: Note any sensitive files or architectural patterns mentioned in the instructions.
+4.  **Load External References**: Identify and read any files listed under **External References** (e.g., `docs/business-logic.md`, `conventions.md`). Integrate their mandates into the active monitoring set.
+5.  **Identify High-Risk Zones**: Note any sensitive files or architectural patterns mentioned in the instructions.
 
 ### Phase 2: Real-time Observation
 As the coding agent proposes or performs actions:
@@ -44,6 +45,7 @@ A standard `watchdog.md` should follow this structure for optimal parsing:
 - **Architectural Constraints**: Folder boundaries and layer responsibilities.
 - **Testing Standards**: Requirements for verification.
 - **Naming Conventions**: Style guide specifics.
+- **External References**: Paths to other documentation (business logic, domain models, etc.) that the Watch Dog should load and respect.
 
 ## Best Practices
 - **Be Concise**: Only intervene when there is a clear deviation or violation.
