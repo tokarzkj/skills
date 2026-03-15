@@ -16,7 +16,8 @@ Watch Dog prevents "agent drift" and hallucinations by continuously validating t
 Before the coding agent begins execution, the Watch Dog must:
 1.  **Read the Prompt**: Internalize the core requirements and constraints.
 2.  **Check for `watchdog.md`**: Search the project root for a `watchdog.md` or `.watchdog.md` file. This file contains project-specific mandates (e.g., "Use `AsNoTracking` for readonly queries in .NET").
-3.  **Identify High-Risk Zones**: Note any sensitive files or architectural patterns mentioned in the instructions.
+3.  **Analyze Rule Structure**: If found, parse the file for sections like **Hard Mandates**, **Prohibited Patterns**, and **Architectural Constraints**. Use these to build a high-priority "Forbidden Zones" map.
+4.  **Identify High-Risk Zones**: Note any sensitive files or architectural patterns mentioned in the instructions.
 
 ### Phase 2: Real-time Observation
 As the coding agent proposes or performs actions:
@@ -36,11 +37,20 @@ At the end of the task, perform a final sweep to ensure:
 2.  No unnecessary "scope creep" remains.
 3.  The implementation is idiomatic and follows the `watchdog.md` mandates.
 
+## Watch Dog Rule Structure
+A standard `watchdog.md` should follow this structure for optimal parsing:
+- **Hard Mandates**: Non-negotiable rules and security standards.
+- **Prohibited Patterns**: Specific anti-patterns or libraries to avoid.
+- **Architectural Constraints**: Folder boundaries and layer responsibilities.
+- **Testing Standards**: Requirements for verification.
+- **Naming Conventions**: Style guide specifics.
+
 ## Best Practices
 - **Be Concise**: Only intervene when there is a clear deviation or violation.
 - **Reference the 'Why'**: Mention the prompt or `watchdog.md` rule when providing feedback.
 - **Maintain High Signal**: Do not praise correct behavior; only flag deviations.
 
 ## Resources
+- [Watch Dog Template](../../templates/WATCHDOG_TEMPLATE.md)
 - [Implementation Drift Skill](../../architecture/implementation-drift/SKILL.md)
 - [Workflow Patterns](../../references/workflows.md)
