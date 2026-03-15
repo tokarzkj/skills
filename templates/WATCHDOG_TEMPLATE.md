@@ -25,9 +25,3 @@ This file defines the hard mandates and architectural constraints for this proje
 ## 📝 Naming Conventions
 - **Naming 1**: (e.g., "Interface names must start with a capital `I`.")
 - **Naming 2**: (e.g., "Async methods must end with the suffix `Async`.")
-
-## 📚 External References
-*List paths to other documents the Watch Dog should load and respect.*
-- **Business Logic**: `docs/business-logic.md`
-- **Conventions**: `docs/conventions.md`
-- **API Specs**: `docs/api-spec.json`
